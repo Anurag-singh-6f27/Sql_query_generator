@@ -1,0 +1,48 @@
+{
+  "metrics": {
+    "total_sales": {
+      "description": "Total invoice amount",
+      "table": "Invoice",
+      "aggregation": "SUM",
+      "column": "Total"
+    },
+    "invoice_count": {
+      "description": "Number of invoices",
+      "table": "Invoice",
+      "aggregation": "COUNT",
+      "column": "InvoiceId"
+    },
+    "customer_count": {
+      "description": "Number of customers",
+      "table": "Customer",
+      "aggregation": "COUNT",
+      "column": "CustomerId"
+    }
+  },
+
+  "joins": {
+    "Customer": {
+      "Invoice": "Customer.CustomerId = Invoice.CustomerId"
+    },
+    "Invoice": {
+      "InvoiceLine": "Invoice.InvoiceId = InvoiceLine.InvoiceId"
+    },
+    "InvoiceLine": {
+      "Track": "InvoiceLine.TrackId = Track.TrackId"
+    },
+    "Track": {
+      "Album": "Track.AlbumId = Album.AlbumId",
+      "MediaType": "Track.MediaTypeId = MediaType.MediaTypeId",
+      "Genre": "Track.GenreId = Genre.GenreId"
+    },
+    "Album": {
+      "Artist": "Album.ArtistId = Artist.ArtistId"
+    },
+    "Playlist": {
+      "PlaylistTrack": "Playlist.PlaylistId = PlaylistTrack.PlaylistId"
+    },
+    "PlaylistTrack": {
+      "Track": "PlaylistTrack.TrackId = Track.TrackId"
+    }
+  }
+}
