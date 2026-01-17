@@ -12,6 +12,8 @@ How the System Works:
 3. SQL is generated based on schema understanding
 4. Query is executed on a SQLite database
 5. Results are converted into human-readable explanations
+
+
 How to Run the Project:
 
 1. Clone the repository
@@ -29,6 +31,8 @@ How to Run the Project:
 
 5. Run application
    streamlit run app.py
+
+
 
 Future Scope:
 - JSON-based intent reasoning
